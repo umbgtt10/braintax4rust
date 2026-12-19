@@ -1,0 +1,32 @@
+# House design rules -- how a dependency comes in, and what a type lets out --
+# enforced by `cargo grout4rust` in stage 2, right behind stern4rust.
+# They were stern4rust's own until it split into three tools at 0.28; each
+# tool reads its own file.
+#
+# The fixture crates are analysis input: the shape of a fixture's source is
+# the thing under test, so a file that breaks a rule by construction is kept
+# out of the scan, as stern4rust.toml says, rather than the rule stood down.
+
+# The clock read inside the `unsafe` block whose hidden dependencies the
+# fixture exists to weigh (injected-time).
+[package.fixture-base_hidden_deps]
+exclude = ["src/risky.rs"]
+
+# The trait and its implementations in one file, the known standard trait's
+# shape the fixture measures (record-home).
+[package.fixture-base_known_trait]
+exclude = ["src/compute.rs"]
+
+# Several types implementing one trait, in one file, is what these four
+# fixtures exist to measure (single-implemented-type).
+[package.fixture-base_trait_assoc_dispatch]
+exclude = ["src/compute.rs"]
+
+[package.fixture-base_trait_four_impls]
+exclude = ["src/compute.rs"]
+
+[package.fixture-base_trait_multi]
+exclude = ["src/compute.rs"]
+
+[package.fixture-base_trait_two_impls]
+exclude = ["src/compute.rs"]
