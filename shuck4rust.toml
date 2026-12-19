@@ -1,0 +1,14 @@
+# House test rules -- the tests, and what they reach -- enforced by
+# `cargo shuck4rust` in stage 2, right behind grout4rust.
+# They were stern4rust's own until it split into three tools at 0.28; each
+# tool reads its own file.
+#
+# The fixture crates are analysis input: the shape of a fixture's source is
+# the thing under test, so a file that breaks a rule by construction is kept
+# out of the scan, as stern4rust.toml says, rather than the rule stood down.
+
+# `compute` is public, one module below the crate root -- the depth the
+# fixture measures. Nothing calls it: the acceptance test analyses the source
+# rather than running it (tested-public-api).
+[package.fixture-base_depth1]
+exclude = ["src/deep/compute.rs"]

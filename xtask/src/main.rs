@@ -12,8 +12,10 @@ use serge4rust::gates::crap_gate::CrapGate;
 use serge4rust::gates::deny_gate::DenyGate;
 use serge4rust::gates::dry_gate::DryGate;
 use serge4rust::gates::gate::Gate;
+use serge4rust::gates::grout_gate::GroutGate;
 use serge4rust::gates::iceberg_gate::IcebergGate;
 use serge4rust::gates::shear_gate::ShearGate;
+use serge4rust::gates::shuck_gate::ShuckGate;
 use serge4rust::gates::stage::Stage;
 use serge4rust::gates::stern_gate::SternGate;
 use serge4rust::gates::twin_gate::TwinGate;
@@ -142,6 +144,10 @@ fn run_stage2() -> ExitCode {
     // construction stern4rust.toml excludes by name. Left out, the fixtures
     // broke named-subject six times with the gate green.
     let stern = SternGate::new(&runner, manifest_path.clone(), Vec::new());
+    // Right behind stern4rust and on the same packages, the design rules and
+    // the test rules: stern4rust's own until it split into three tools at 0.28.
+    let grout = GroutGate::new(&runner, manifest_path.clone(), Vec::new());
+    let shuck = ShuckGate::new(&runner, manifest_path.clone(), Vec::new());
 
     // Third: every declared dependency used, in the section that uses it. Its
     // corrections edit manifests only, so they move nothing the gates behind it
@@ -207,6 +213,8 @@ fn run_stage2() -> ExitCode {
     let gates: Vec<&dyn Gate> = vec![
         &boundary,
         &stern,
+        &grout,
+        &shuck,
         &shear,
         &dry,
         &braintax_core,
