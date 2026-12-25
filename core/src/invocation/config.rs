@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::analysis::source_path::SourcePath;
+use crate::traits::source_path::SourcePath;
 
 // What one run was asked for: the root to analyse, the report's format and
 // length, and the two ceilings its verdict is held to.

@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-// Mirrors src/analysis/trait_info.rs.
+// Mirrors src/counting/trait_info.rs.
 
-use braintax::analysis::trait_info::TraitInfo;
+use braintax::counting::trait_info::TraitInfo;
 
 #[test]
 fn count_impl_adds_one_implementation() {

@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT
 
 use braintax::counting::function_complexity::FunctionComplexity;
-use braintax::reporting::braintax_report::BraintaxReport;
-use braintax::reporting::module_stats::ModuleStats;
-use braintax::reporting::overall_stats::OverallStats;
-use braintax::reporting::render_failure::RenderFailure;
+use braintax::traits::braintax_report::BraintaxReport;
+use braintax::traits::module_stats::ModuleStats;
+use braintax::traits::overall_stats::OverallStats;
+use braintax::traits::render_failure::RenderFailure;
 use braintax::traits::report_renderer::ReportRenderer;
 use serde::Serialize;
 use serde_json::to_string_pretty;

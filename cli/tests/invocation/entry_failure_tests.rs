@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use braintax::analysis::source_path::SourcePath;
-use braintax::analysis::source_read_failure::SourceReadFailure;
 use braintax::invocation::run_failure::RunFailure;
+use braintax::traits::source_path::SourcePath;
+use braintax::traits::source_read_failure::SourceReadFailure;
 use braintax_cli::invocation::entry_failure::EntryFailure;
 use std::error::Error as _;
 use std::io::Error;

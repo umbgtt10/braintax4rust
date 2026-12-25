@@ -5,6 +5,5 @@
 mod braintax_components_tests;
 mod braintax_normalizer_tests;
 mod default_scorer_tests;
-mod render_failure_tests;
 mod text_report_renderer_tests;
 mod threshold_gate_tests;

@@ -5,8 +5,8 @@
 use std::fs;
 use std::path::Path;
 
-use braintax::analysis::source_path::SourcePath;
-use braintax::analysis::source_read_failure::SourceReadFailure;
+use braintax::traits::source_path::SourcePath;
+use braintax::traits::source_read_failure::SourceReadFailure;
 use braintax::traits::source_tree::SourceTree;
 use walkdir::WalkDir;
 

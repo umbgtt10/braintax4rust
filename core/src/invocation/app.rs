@@ -7,15 +7,15 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use crate::analysis::collector::Collector;
-use crate::analysis::source_path::SourcePath;
 use crate::counting::function_complexity::FunctionComplexity;
 use crate::invocation::config::Config;
 use crate::invocation::run_failure::RunFailure;
 use crate::invocation::run_outcome::RunOutcome;
-use crate::reporting::braintax_report::BraintaxReport;
 use crate::reporting::threshold_gate::ThresholdGate;
+use crate::traits::braintax_report::BraintaxReport;
 use crate::traits::report_renderer::ReportRenderer;
 use crate::traits::scorer::Scorer;
+use crate::traits::source_path::SourcePath;
 use crate::traits::walk::Walk;
 
 pub struct App {

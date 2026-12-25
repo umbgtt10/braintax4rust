@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use braintax::reporting::overall_stats::OverallStats;
 use braintax::reporting::threshold_gate::ThresholdGate;
+use braintax::traits::overall_stats::OverallStats;
 
 fn overall(max_cyclomatic: u32, avg_braintax: f64) -> OverallStats {
     OverallStats {

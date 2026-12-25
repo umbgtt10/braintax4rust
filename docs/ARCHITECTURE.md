@@ -73,6 +73,12 @@ realistically-organized crate.
 | `Scorer` | core `DefaultScorer` | Combine each function's `braintax` into `OverallStats`/`ModuleStats`; with the `BraintaxNormalizer` for the overall and per-module figures. |
 | `ReportRenderer` | core `TextReportRenderer`; cli `JsonReportRenderer` | Render a `BraintaxReport` as human-readable text, or as the `--json` document, whose serde records are cli's own. |
 
+The records the seams speak sit beside them in `traits/`: `SourcePath` and
+`SourceReadFailure`, `ModuleStats` and `OverallStats`, `BraintaxReport` and
+`RenderFailure`. So `analysis/` and `reporting/`, which implement or call the
+seams, depend on `traits/`, and `traits/` on neither -- the folder tree one DAG,
+as cargo-mudball4rust holds it.
+
 Paths in core are `SourcePath`s: text with `/` as the only separator, read
 component by component the way `std::path` reads them, so a root such as
 `core/.` still names its report `core`. cli's `PortablePath` makes one of a
@@ -84,7 +90,7 @@ typed: `SourceReadFailure` ("failed to read <path>"), `RenderFailure`, and
 with a body -- a crate of traits alone -- are no failure: `App::run` reports
 no function, every figure 0, and no bound breached.
 
-Core's tests use in-memory fakes from `core/tests/support/`
+Core's tests use in-memory fakes from `core/tests/traits/support/`
 (`InMemorySourceTree`, `StubReportRenderer`) and touch no disk. Every fixture
 crate under `fixture/` analyses its own directory through cli's
 `EntryPoint::compose` and reads the report `App::run` returns -- the real

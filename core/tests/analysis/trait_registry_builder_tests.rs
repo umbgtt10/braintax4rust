@@ -2,8 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use braintax::analysis::source_path::SourcePath;
 use braintax::analysis::trait_registry_builder::TraitRegistryBuilder;
+use braintax::traits::source_path::SourcePath;
+use syn::ItemTrait;
+use syn::parse_str;
 
 #[test]
 fn build_impls_across_multiple_files_sum_impl_count() {
@@ -89,4 +91,24 @@ fn build_trait_with_no_impls_registers_with_zero_impl_count() {
 
     // Assert
     assert_eq!(traits.get("Unused").unwrap().impl_count(), 0);
+}
+
+// A marker supertrait asks nothing of an implementor, so it is not counted.
+#[test]
+fn trait_info_counts_methods_associated_types_and_supertraits_but_not_markers() {
+    // Arrange
+    let trait_item: ItemTrait = parse_str(
+        "trait Shape: std::fmt::Display + Send {\n    type Unit;\n    fn area(&self) -> u32;\n    \
+         fn name(&self) -> String;\n}",
+    )
+    .expect("parses");
+
+    // Act
+    let info = TraitRegistryBuilder::trait_info(&trait_item);
+
+    // Assert
+    assert_eq!(info.methods(), 2);
+    assert_eq!(info.assoc_types(), 1);
+    assert_eq!(info.supertraits(), 1);
+    assert_eq!(info.impl_count(), 0);
 }

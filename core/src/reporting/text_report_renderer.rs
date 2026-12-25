@@ -7,9 +7,9 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use crate::counting::function_complexity::FunctionComplexity;
-use crate::reporting::braintax_report::BraintaxReport;
-use crate::reporting::module_stats::ModuleStats;
-use crate::reporting::render_failure::RenderFailure;
+use crate::traits::braintax_report::BraintaxReport;
+use crate::traits::module_stats::ModuleStats;
+use crate::traits::render_failure::RenderFailure;
 use crate::traits::report_renderer::ReportRenderer;
 
 // The report as a reader sees it: the overall figures, one line per module and

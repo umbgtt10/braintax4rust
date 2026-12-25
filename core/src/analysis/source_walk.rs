@@ -6,8 +6,8 @@ use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
-use crate::analysis::source_read_failure::SourceReadFailure;
+use crate::traits::source_path::SourcePath;
+use crate::traits::source_read_failure::SourceReadFailure;
 use crate::traits::source_tree::SourceTree;
 use crate::traits::walk::Walk;
 

@@ -11,3 +11,4 @@ pub mod hidden_deps_counter;
 pub mod macro_counter;
 pub mod name_opacity_counter;
 pub mod signature_scorer;
+pub mod trait_info;

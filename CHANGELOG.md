@@ -9,6 +9,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (repository)
+- Stage 2 runs on serge4rust 0.3.6 and gates cargo-mudball4rust, right after
+  cargo-shear and before dry4rust: every import between a crate's files and
+  every dependency between the workspace's crates follows the folder tree as
+  one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
+  the figures. CI installs cargo-mudball4rust.
+
+### Changed (library paths)
+The library's modules follow its folders as one DAG, as cargo-mudball4rust
+asks: the records a seam speaks sit in `traits/` beside the trait that names
+them, so `analysis/` and `reporting/` depend on `traits/` and it on neither.
+Breaking for a dependent of `braintax4rust-core`; nothing else changes.
+- `analysis::source_path::SourcePath` moves to `traits::source_path::SourcePath`.
+- `analysis::source_read_failure::SourceReadFailure` moves to
+  `traits::source_read_failure::SourceReadFailure`.
+- `reporting::braintax_report::BraintaxReport` moves to
+  `traits::braintax_report::BraintaxReport`.
+- `reporting::module_stats::ModuleStats` moves to
+  `traits::module_stats::ModuleStats`.
+- `reporting::overall_stats::OverallStats` moves to
+  `traits::overall_stats::OverallStats`.
+- `reporting::render_failure::RenderFailure` moves to
+  `traits::render_failure::RenderFailure`.
+- `analysis::trait_info::TraitInfo` moves to `counting::trait_info::TraitInfo`,
+  beside `SignatureScorer`, which weighs it.
+- `Collector::trait_info` is `TraitRegistryBuilder::trait_info`, the builder
+  whose registry it fills, so the two no longer call each other; its test moved
+  with it.
+
 ## [0.16.1] - 2026-11-28
 
 A fix: a crate of traits alone, Rust files with no function with a body, is
