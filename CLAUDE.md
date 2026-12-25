@@ -43,7 +43,7 @@ move more than the upgrade they are checking.
 
 Stage 2 is `cargo xtask stage2` -- a real crate under `xtask/`, gated like any
 other code, rather than a script. Its gates come from serge4rust, the house's
-gates as a library, taken from crates.io as `serge4rust = "0.3.6"`: each is a
+gates as a library, taken from crates.io as `serge4rust = "0.3.7"`: each is a
 `Gate` implementation constructed against a `CommandRunner` trait, so the
 argument lists and the failure messages are covered by serge4rust's own
 integration tests. `xtask` keeps `main.rs` -- which gates run, in what order,
@@ -59,6 +59,7 @@ patched in place here. It runs these gates, in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo octopus4rust` | does any struct holding injected collaborators write two of them on one path in too many methods, or tangle them too much |
 | `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo braintax4rust` | does this tool still pay its own bill |
@@ -124,6 +125,14 @@ only to switch on a feature, used only by generated code -- goes in
 its reason in the same table's `reasons`; there are none today. Pinned at
 1.14.0, as CI installs it.
 
+octopus4rust runs **after cargo-shear** and before mudball4rust, for
+stern4rust's reason: its corrections move methods and create files, which the
+folder rule then measures. It measures each struct that holds injected
+collaborators -- its arms -- and fails on one whose crossings, the methods
+writing two arms on one path, or whose knot, how far they tangle them, reaches
+a threshold or rises above `octopus4rust-baseline.json`. No struct reached one
+when the gate arrived (2026-12-25), so there is no baseline.
+
 mudball4rust runs **after cargo-shear**, whose corrections drop dependencies
 it reads, and before dry4rust, for stern4rust's reason: its corrections are
 files moved between folders and dependencies dropped. It reads every member and
@@ -186,6 +195,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-octopus4rust`
 `cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`

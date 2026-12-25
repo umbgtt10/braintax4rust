@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   every dependency between the workspace's crates follows the folder tree as
   one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
   the figures. CI installs cargo-mudball4rust.
+- Stage 2 runs on serge4rust 0.3.7 and gates cargo-octopus4rust, right after
+  cargo-shear and before mudball4rust: no struct holding injected
+  collaborators writes two of them on one path in too many methods, or
+  tangles them too much. No struct reaches a threshold, so there is no
+  baseline. CI installs cargo-octopus4rust.
 
 ### Changed (library paths)
 The library's modules follow its folders as one DAG, as cargo-mudball4rust
