@@ -87,7 +87,7 @@ stern4rust runs **second** because its corrections are renames, file moves and
 directory splits: a layout it is about to reject is a layout the others would
 have measured for nothing. Its findings are also the cheapest to act on.
 
-All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.2.0's and
+All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.3.0's and
 cargo-shuck4rust 0.2.0's -- apply to every member
 of the workspace, with nothing skipped, nothing selected and nothing
 unconfigured. `docs/header.txt`
