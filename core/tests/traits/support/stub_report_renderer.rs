@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
-use braintax::reporting::braintax_report::BraintaxReport;
-use braintax::reporting::render_failure::RenderFailure;
+use crate::traits::support::in_memory_source_tree::NotHeld;
+use braintax::traits::braintax_report::BraintaxReport;
+use braintax::traits::render_failure::RenderFailure;
 use braintax::traits::report_renderer::ReportRenderer;
 
 // A renderer that writes nothing a reader would want: it answers with the

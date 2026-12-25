@@ -64,7 +64,7 @@ UTF-8 fails the run naming it.
 
 Two published crates, `braintax4rust-core` first, sharing one version. A new
 technology need is a trait in `core/src/traits/`, an in-memory fake in
-`core/tests/support/` and an adapter in `cli/src/system/`, composed in
+`core/tests/traits/support/` and an adapter in `cli/src/system/`, composed in
 `EntryPoint`. Paths in the core are `SourcePath`s with `/` as their only
 separator, converted by `cli` at the edge. The core's errors are typed --
 `RunFailure` and the failures it wraps -- and `EntryPoint` prints

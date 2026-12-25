@@ -5,9 +5,9 @@
 use core::error::Error;
 use core::fmt;
 
-use crate::analysis::source_path::SourcePath;
-use crate::analysis::source_read_failure::SourceReadFailure;
-use crate::reporting::render_failure::RenderFailure;
+use crate::traits::render_failure::RenderFailure;
+use crate::traits::source_path::SourcePath;
+use crate::traits::source_read_failure::SourceReadFailure;
 
 // Why a run produced no report. A wrapped failure speaks for itself.
 #[derive(Debug)]

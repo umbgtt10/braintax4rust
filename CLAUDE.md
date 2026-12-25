@@ -270,8 +270,8 @@ cargo-mutants to `core/src`, each mutant tested by core's tests only; the
 fixtures, which are analysis input, are never mutated.
 
 Whatever technology core needs is a port: a trait in `core/src/traits/`
-(`SourceTree`, `ReportRenderer`); an in-memory fake for core's tests in
-`core/tests/support/`; and the real adapter in `cli/src/system/`, composed in
+(`SourceTree`, `ReportRenderer`), beside the records it speaks; an in-memory fake for core's tests in
+`core/tests/traits/support/`; and the real adapter in `cli/src/system/`, composed in
 `cli`'s `EntryPoint`. `Walk` and `Scorer` are ports too, with core's own
 implementations, `SourceWalk` and `DefaultScorer`. Paths in core are
 `SourcePath`s, text whose only separator is `/`, read component by component

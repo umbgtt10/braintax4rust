@@ -6,7 +6,7 @@ use alloc::boxed::Box;
 use core::error::Error;
 use core::fmt;
 
-use crate::analysis::source_path::SourcePath;
+use crate::traits::source_path::SourcePath;
 
 // A Rust file the source tree listed but could not hand over, and its reason.
 #[derive(Debug)]

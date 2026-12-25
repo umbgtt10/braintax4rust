@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use braintax::analysis::trait_info::TraitInfo;
 use braintax::counting::signature_scorer::SignatureScorer;
+use braintax::counting::trait_info::TraitInfo;
 use syn::ItemFn;
 use syn::Signature;
 use syn::TypeParamBound;

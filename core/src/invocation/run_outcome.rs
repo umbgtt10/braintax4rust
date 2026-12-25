@@ -4,7 +4,7 @@
 
 use alloc::string::String;
 
-use crate::reporting::braintax_report::BraintaxReport;
+use crate::traits::braintax_report::BraintaxReport;
 
 // What one run found: the report, the text its renderer made of it, and
 // whether it stays within the configured ceilings.

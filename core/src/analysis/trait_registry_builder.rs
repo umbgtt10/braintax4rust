@@ -5,10 +5,12 @@
 use alloc::collections::BTreeMap;
 use alloc::string::{String, ToString};
 
-use crate::analysis::collector::Collector;
-use crate::analysis::source_path::SourcePath;
-use crate::analysis::trait_info::TraitInfo;
+use crate::counting::signature_scorer::SignatureScorer;
+use crate::counting::trait_info::TraitInfo;
+use crate::traits::source_path::SourcePath;
 use syn::Item;
+use syn::ItemTrait;
+use syn::TraitItem;
 use syn::parse_file;
 
 pub struct TraitRegistryBuilder {
@@ -32,6 +34,25 @@ impl TraitRegistryBuilder {
             self.scan_trait_impls(source);
         }
         self.traits
+    }
+
+    pub fn trait_info(trait_item: &ItemTrait) -> TraitInfo {
+        let methods = trait_item
+            .items
+            .iter()
+            .filter(|i| matches!(i, TraitItem::Fn(_)))
+            .count() as u32;
+        let assoc_types = trait_item
+            .items
+            .iter()
+            .filter(|i| matches!(i, TraitItem::Type(_)))
+            .count() as u32;
+        let supertraits = trait_item
+            .supertraits
+            .iter()
+            .filter(|bound| !SignatureScorer::is_marker_supertrait(bound))
+            .count() as u32;
+        TraitInfo::new(methods, assoc_types, supertraits, 0)
     }
 
     fn record_impl(&mut self, item: &Item) {
@@ -58,7 +79,7 @@ impl TraitRegistryBuilder {
         for item in &syntax.items {
             if let Item::Trait(trait_item) = item {
                 let name = trait_item.ident.to_string();
-                self.traits.insert(name, Collector::trait_info(trait_item));
+                self.traits.insert(name, Self::trait_info(trait_item));
             }
         }
     }

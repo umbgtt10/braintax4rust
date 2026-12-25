@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::InMemorySourceTree;
-use braintax::analysis::source_path::SourcePath;
+use crate::traits::support::in_memory_source_tree::InMemorySourceTree;
 use braintax::analysis::source_walk::SourceWalk;
+use braintax::traits::source_path::SourcePath;
 use braintax::traits::walk::Walk;
 
 fn walk(tree: InMemorySourceTree, root: &str) -> SourceWalk {

@@ -7,9 +7,9 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
-use crate::analysis::trait_info::TraitInfo;
 use crate::counting::signature_scorer::SignatureScorer;
+use crate::counting::trait_info::TraitInfo;
+use crate::traits::source_path::SourcePath;
 
 use syn::Attribute;
 use syn::Block;
@@ -17,7 +17,6 @@ use syn::ImplItem;
 use syn::Item;
 use syn::ItemFn;
 use syn::ItemMod;
-use syn::ItemTrait;
 use syn::visit::Visit;
 
 use crate::analysis::trait_registry_builder::TraitRegistryBuilder;
@@ -29,7 +28,6 @@ use crate::counting::macro_counter::MacroCounter;
 use crate::counting::name_opacity_counter::NameOpacityCounter;
 use crate::reporting::braintax_components::BraintaxComponents;
 use crate::reporting::braintax_normalizer::BraintaxNormalizer;
-use syn::TraitItem;
 use syn::parse_file;
 
 #[derive(Debug)]
@@ -75,25 +73,6 @@ impl<'a> Collector<'a> {
             collector.visit_item(item);
         }
         collector.functions
-    }
-
-    pub fn trait_info(trait_item: &ItemTrait) -> TraitInfo {
-        let methods = trait_item
-            .items
-            .iter()
-            .filter(|i| matches!(i, TraitItem::Fn(_)))
-            .count() as u32;
-        let assoc_types = trait_item
-            .items
-            .iter()
-            .filter(|i| matches!(i, TraitItem::Type(_)))
-            .count() as u32;
-        let supertraits = trait_item
-            .supertraits
-            .iter()
-            .filter(|bound| !SignatureScorer::is_marker_supertrait(bound))
-            .count() as u32;
-        TraitInfo::new(methods, assoc_types, supertraits, 0)
     }
 
     fn module_depth(module: &str) -> u32 {

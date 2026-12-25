@@ -4,7 +4,7 @@
 
 use braintax::invocation::config::Config;
 use braintax::invocation::run_failure::RunFailure;
-use braintax::reporting::braintax_report::BraintaxReport;
+use braintax::traits::braintax_report::BraintaxReport;
 use braintax_cli::invocation::entry_point::EntryPoint;
 use braintax_cli::system::portable_path::PortablePath;
 use std::path::PathBuf;

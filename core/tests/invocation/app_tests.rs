@@ -2,14 +2,14 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::InMemorySourceTree;
-use crate::support::stub_report_renderer::StubReportRenderer;
-use braintax::analysis::source_path::SourcePath;
-use braintax::analysis::source_read_failure::SourceReadFailure;
+use crate::traits::support::in_memory_source_tree::InMemorySourceTree;
+use crate::traits::support::stub_report_renderer::StubReportRenderer;
 use braintax::analysis::source_walk::SourceWalk;
 use braintax::invocation::app::App;
 use braintax::invocation::config::Config;
 use braintax::reporting::default_scorer::DefaultScorer;
+use braintax::traits::source_path::SourcePath;
+use braintax::traits::source_read_failure::SourceReadFailure;
 use braintax::traits::walk::Walk;
 
 #[derive(Debug, Clone)]

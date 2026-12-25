@@ -4,7 +4,7 @@
 
 use alloc::string::ToString;
 
-use crate::analysis::trait_info::TraitInfo;
+use crate::counting::trait_info::TraitInfo;
 use syn::FnArg;
 use syn::GenericArgument;
 use syn::PathArguments;

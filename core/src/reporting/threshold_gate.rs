@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::reporting::overall_stats::OverallStats;
+use crate::traits::overall_stats::OverallStats;
 
 #[derive(Debug, Clone)]
 pub struct ThresholdGate {

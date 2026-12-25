@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use braintax::analysis::source_path::SourcePath;
+use braintax::traits::source_path::SourcePath;
 
 fn path(text: &str) -> SourcePath {
     SourcePath::new(String::from(text))

@@ -10,3 +10,4 @@ mod hidden_deps_counter_tests;
 mod macro_counter_tests;
 mod name_opacity_counter_tests;
 mod signature_scorer_tests;
+mod trait_info_tests;

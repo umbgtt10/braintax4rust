@@ -9,8 +9,8 @@ use alloc::vec::Vec;
 use crate::counting::function_complexity::FunctionComplexity;
 use crate::reporting::braintax_components::BraintaxComponents;
 use crate::reporting::braintax_normalizer::BraintaxNormalizer;
-use crate::reporting::module_stats::ModuleStats;
-use crate::reporting::overall_stats::OverallStats;
+use crate::traits::module_stats::ModuleStats;
+use crate::traits::overall_stats::OverallStats;
 use crate::traits::scorer::Scorer;
 
 #[derive(Debug, Clone, Default)]

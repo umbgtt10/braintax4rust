@@ -4,8 +4,8 @@
 
 use alloc::string::String;
 
-use crate::reporting::braintax_report::BraintaxReport;
-use crate::reporting::render_failure::RenderFailure;
+use crate::traits::braintax_report::BraintaxReport;
+use crate::traits::render_failure::RenderFailure;
 
 pub trait ReportRenderer {
     fn render(&self, report: &BraintaxReport) -> Result<String, RenderFailure>;

@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use braintax::analysis::source_path::SourcePath;
-use braintax::analysis::source_read_failure::SourceReadFailure;
+use braintax::traits::source_path::SourcePath;
+use braintax::traits::source_read_failure::SourceReadFailure;
 use braintax::traits::source_tree::SourceTree;
 use std::collections::BTreeMap;
 use std::error::Error;
