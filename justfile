@@ -32,7 +32,8 @@ stage1:
     cargo clippy --workspace --all-targets -- -D warnings
     cargo test --workspace
 
-# The technology-free core, house rules, unused dependencies, duplication,
+# The technology-free core, house rules, unused dependencies, the dependency
+# DAG, duplication,
 # braintax self-analysis of core/ and cli/, CRAP, mirrored tests, file risk and
 # the dependencies' advisories, licences and sources, run in that order. Every
 # gate but the self-analysis is serge4rust's; the self-analysis is this

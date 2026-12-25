@@ -1,0 +1,98 @@
+{
+  "figures": [
+    {
+      "nccd": 4.018279435666191,
+      "scope": "braintax4rust-core"
+    },
+    {
+      "nccd": 1.823882309152692,
+      "scope": "cargo-braintax4rust"
+    },
+    {
+      "nccd": 1.4519649157574384,
+      "scope": "validation"
+    },
+    {
+      "nccd": 1.8,
+      "scope": "xtask"
+    },
+    {
+      "nccd": 1.0,
+      "scope": "fixture-base_flat"
+    },
+    {
+      "nccd": 1.0,
+      "scope": "fixture-base_depth1"
+    },
+    {
+      "nccd": 0.7259824578787192,
+      "scope": "fixture-base_cfg"
+    },
+    {
+      "nccd": 1.0889736868180788,
+      "scope": "fixture-base_trait"
+    },
+    {
+      "nccd": 1.0,
+      "scope": "fixture-base_opaque"
+    },
+    {
+      "nccd": 1.0,
+      "scope": "fixture-base_macros"
+    },
+    {
+      "nccd": 1.0,
+      "scope": "fixture-base_generics"
+    },
+    {
+      "nccd": 0.7259824578787192,
+      "scope": "fixture-base_hidden_deps"
+    },
+    {
+      "nccd": 3.9882881331198767,
+      "scope": "fixture-base_trait_refined"
+    },
+    {
+      "nccd": 2.1025960495438727,
+      "scope": "fixture-base_trait_multi"
+    },
+    {
+      "nccd": 1.8,
+      "scope": "fixture-base_trait_two_impls"
+    },
+    {
+      "nccd": 2.378737888271381,
+      "scope": "fixture-base_trait_four_impls"
+    },
+    {
+      "nccd": 2.1025960495438727,
+      "scope": "fixture-base_trait_assoc_dispatch"
+    },
+    {
+      "nccd": 1.4519649157574384,
+      "scope": "fixture-base_assoc_only"
+    },
+    {
+      "nccd": 2.1025960495438727,
+      "scope": "fixture-base_super_only"
+    },
+    {
+      "nccd": 3.564586118584144,
+      "scope": "fixture-base_many_methods"
+    },
+    {
+      "nccd": 1.0,
+      "scope": "fixture-base_inherent"
+    },
+    {
+      "nccd": 1.0,
+      "scope": "fixture-base_known_trait"
+    },
+    {
+      "nccd": 22.997789649280076,
+      "scope": "workspace"
+    }
+  ],
+  "findings": [],
+  "version": 1
+}

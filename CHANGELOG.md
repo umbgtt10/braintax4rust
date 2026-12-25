@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (repository)
+- Stage 2 runs on serge4rust 0.3.6 and gates cargo-mudball4rust, right after
+  cargo-shear and before dry4rust: every import between a crate's files and
+  every dependency between the workspace's crates follows the folder tree as
+  one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
+  the figures. CI installs cargo-mudball4rust.
+
 ### Changed (library paths)
 The library's modules follow its folders as one DAG, as cargo-mudball4rust
 asks: the records a seam speaks sit in `traits/` beside the trait that names

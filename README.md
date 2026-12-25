@@ -67,7 +67,9 @@ the tools below installed. Stage 2 is `cargo xtask stage2`, which runs, in
 order: a **technology-free core** check (the analysis crate, `core/`, depends
 on `libm` and `syn` only, is `#![no_std]`, and none of its files reaches the
 file system, a process or stdout), `cargo stern4rust` (house coding rules), `cargo grout4rust` (house design rules), `cargo shuck4rust` (house test rules),
-`cargo shear` (every declared dependency used), `cargo dry4rust` (no
+`cargo shear` (every declared dependency used), `cargo mudball4rust` (every
+import between files and every dependency between crates follows the folder
+tree as one DAG, against `mudball4rust-baseline.json`), `cargo dry4rust` (no
 duplication in `core/src` and `cli/src` beyond `dry4rust-baseline.json`),
 **braintax self-analysis**, `cargo crap4rust` (complexity against coverage),
 `cargo twin4rust` (every source file has a mirrored test file),
@@ -106,6 +108,7 @@ Everything the two stages need, none of which ships with cargo:
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` | stage 2 |
 | `cargo-grout4rust` | `cargo install cargo-grout4rust` | stage 2 |
 | `cargo-shuck4rust` | `cargo install cargo-shuck4rust` | stage 2 |
+| `cargo-mudball4rust` | `cargo install cargo-mudball4rust` | stage 2 |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` | stage 2 |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` | stage 2 |
 | `cargo-twin4rust` | `cargo install cargo-twin4rust` | stage 2 |
